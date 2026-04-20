@@ -1,0 +1,1438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tipton &amp; Coseley Building Society – Peer Competitor Analysis (BSA Ranks 23–31)</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --tipton-navy: #0d2b45;
+      --tipton-orange: #e06a1a;
+      --tipton-light: #eef3f8;
+      --accent: #1a5a8a;
+      --text: #1e2a35;
+      --muted: #6b7e8f;
+      --border: #d0dce8;
+      --white: #ffffff;
+      --green: #2a7d4f;
+      --amber: #c97a1a;
+      --red: #c0392b;
+      --card-shadow: 0 2px 12px rgba(13,43,69,0.10);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: #f4f7fb;
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* ── HEADER ── */
+    header {
+      background: linear-gradient(135deg, var(--tipton-navy) 0%, #071829 100%);
+      color: var(--white);
+      padding: 3rem 2rem 2rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    header::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 300px; height: 300px;
+      background: rgba(224,106,26,0.12);
+      border-radius: 50%;
+    }
+    header::after {
+      content: '';
+      position: absolute;
+      bottom: -40px; left: -40px;
+      width: 200px; height: 200px;
+      background: rgba(224,106,26,0.08);
+      border-radius: 50%;
+    }
+    header .badge {
+      display: inline-block;
+      background: var(--tipton-orange);
+      color: var(--white);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.9rem;
+      border-radius: 20px;
+      margin-bottom: 1rem;
+    }
+    header h1 {
+      font-size: 2.2rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 0.5rem;
+    }
+    header h1 span { color: var(--tipton-orange); }
+    header p.subtitle {
+      font-size: 1rem;
+      color: rgba(255,255,255,0.75);
+      max-width: 660px;
+      margin: 0 auto;
+    }
+    header .meta {
+      margin-top: 1.5rem;
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.5);
+    }
+
+    /* ── LAYOUT ── */
+    main {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 4rem;
+    }
+
+    /* ── SECTION TITLES ── */
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin: 2.5rem 0 1.25rem;
+    }
+    .section-header .line {
+      flex: 1;
+      height: 2px;
+      background: linear-gradient(90deg, var(--tipton-orange), transparent);
+    }
+    .section-header h2 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--tipton-navy);
+      white-space: nowrap;
+    }
+
+    /* ── EXEC SUMMARY BOX ── */
+    .exec-summary {
+      background: var(--white);
+      border-left: 5px solid var(--tipton-orange);
+      border-radius: 8px;
+      padding: 1.5rem 1.75rem;
+      box-shadow: var(--card-shadow);
+      margin-bottom: 2rem;
+    }
+    .exec-summary h3 {
+      font-size: 1.05rem;
+      color: var(--tipton-navy);
+      margin-bottom: 0.75rem;
+      font-weight: 700;
+    }
+    .exec-summary p { color: var(--muted); font-size: 0.95rem; margin-bottom: 0.5rem; }
+    .exec-summary ul {
+      padding-left: 1.25rem;
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+    .exec-summary ul li { margin-bottom: 0.35rem; }
+
+    /* ── STAT CARDS ── */
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    .stat-card {
+      background: var(--white);
+      border-radius: 10px;
+      padding: 1.25rem 1rem;
+      text-align: center;
+      box-shadow: var(--card-shadow);
+      border-top: 3px solid var(--tipton-navy);
+      transition: transform 0.15s;
+    }
+    .stat-card.tipton { border-top-color: var(--tipton-orange); }
+    .stat-card:hover { transform: translateY(-3px); }
+    .stat-card .label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 0.4rem;
+    }
+    .stat-card .value {
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: var(--tipton-navy);
+      line-height: 1.1;
+    }
+    .stat-card.tipton .value { color: var(--tipton-orange); }
+    .stat-card .sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 0.25rem;
+    }
+
+    /* ── CHART CONTAINERS ── */
+    .charts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    .chart-card {
+      background: var(--white);
+      border-radius: 10px;
+      padding: 1.5rem;
+      box-shadow: var(--card-shadow);
+    }
+    .chart-card h3 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--tipton-navy);
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .chart-wrapper { position: relative; }
+
+    /* ── TABLES ── */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 10px;
+      box-shadow: var(--card-shadow);
+      margin-bottom: 2rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      background: var(--white);
+    }
+    thead th {
+      background: var(--tipton-navy);
+      color: var(--white);
+      padding: 0.85rem 1rem;
+      text-align: left;
+      font-weight: 600;
+      font-size: 0.8rem;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+    tbody tr:nth-child(even) { background: #f7fafd; }
+    tbody tr:hover { background: var(--tipton-light); }
+    tbody td {
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    tbody tr.tipton-row {
+      background: #fff8f2 !important;
+      font-weight: 600;
+    }
+    tbody tr.tipton-row td:first-child::after {
+      content: ' ◀ You';
+      font-size: 0.72rem;
+      color: var(--tipton-orange);
+      font-weight: 700;
+    }
+
+    /* ── PILL TAGS ── */
+    .pill {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      border-radius: 12px;
+      font-size: 0.74rem;
+      font-weight: 600;
+    }
+    .pill-green { background: #d4edda; color: #155724; }
+    .pill-amber { background: #fff3cd; color: #856404; }
+    .pill-red   { background: #f8d7da; color: #721c24; }
+    .pill-blue  { background: #cce5ff; color: #004085; }
+    .pill-grey  { background: #e2e8f0; color: #4a5568; }
+    .pill-orange { background: #ffe8d4; color: #8b3a00; }
+
+    /* ── PROFILE CARDS ── */
+    .profiles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    .profile-card {
+      background: var(--white);
+      border-radius: 10px;
+      box-shadow: var(--card-shadow);
+      overflow: hidden;
+    }
+    .profile-card.tipton-card { border: 2px solid var(--tipton-orange); }
+    .profile-card-header {
+      background: var(--tipton-navy);
+      color: var(--white);
+      padding: 1rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+    .profile-card.tipton-card .profile-card-header {
+      background: linear-gradient(135deg, var(--tipton-navy), #071829);
+      border-bottom: 3px solid var(--tipton-orange);
+    }
+    .profile-card-header .rank {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      opacity: 0.7;
+    }
+    .profile-card-header .name { font-weight: 700; font-size: 1.05rem; }
+    .profile-card-header .assets {
+      text-align: right;
+      font-size: 0.82rem;
+      opacity: 0.85;
+    }
+    .profile-card-header .assets strong {
+      display: block;
+      font-size: 1.2rem;
+      font-weight: 800;
+      opacity: 1;
+    }
+    .profile-card-body { padding: 1.1rem 1.25rem; }
+    .profile-fact {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 0.55rem;
+      font-size: 0.85rem;
+    }
+    .profile-fact .pf-label {
+      min-width: 130px;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+    .profile-fact .pf-val { font-weight: 600; color: var(--text); }
+    .profile-narrative {
+      margin-top: 0.75rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      padding-top: 0.75rem;
+      line-height: 1.55;
+    }
+
+    /* ── SWOT ── */
+    .swot-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    .swot-box {
+      background: var(--white);
+      border-radius: 10px;
+      padding: 1.25rem 1.5rem;
+      box-shadow: var(--card-shadow);
+    }
+    .swot-box h4 {
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 2px solid;
+    }
+    .swot-box.strengths h4 { color: var(--green); border-color: var(--green); }
+    .swot-box.weaknesses h4 { color: var(--red); border-color: var(--red); }
+    .swot-box.opportunities h4 { color: #1a5a8a; border-color: #1a5a8a; }
+    .swot-box.threats h4 { color: var(--amber); border-color: var(--amber); }
+    .swot-box ul {
+      padding-left: 1.2rem;
+      font-size: 0.86rem;
+      color: var(--text);
+    }
+    .swot-box ul li { margin-bottom: 0.45rem; line-height: 1.5; }
+
+    /* ── STRATEGIC IMPLICATIONS ── */
+    .implication-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    .implication-card {
+      background: var(--white);
+      border-radius: 10px;
+      padding: 1.25rem;
+      box-shadow: var(--card-shadow);
+      border-left: 4px solid var(--tipton-orange);
+    }
+    .implication-card h4 {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--tipton-navy);
+      margin-bottom: 0.5rem;
+    }
+    .implication-card p {
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    /* ── CAPABILITY MATRIX ── */
+    .matrix-wrap {
+      overflow-x: auto;
+      border-radius: 10px;
+      box-shadow: var(--card-shadow);
+      margin-bottom: 2rem;
+    }
+    .matrix-wrap table thead th { font-size: 0.74rem; text-align: center; padding: 0.7rem 0.5rem; }
+    .matrix-wrap table tbody td { text-align: center; padding: 0.6rem 0.5rem; font-size: 0.85rem; }
+    .matrix-wrap table tbody td:first-child { text-align: left; font-weight: 600; font-size: 0.82rem; padding-left: 1rem; }
+    .tick { color: #2a7d4f; font-size: 1rem; }
+    .cross { color: #c0392b; font-size: 1rem; }
+    .part { color: #c97a1a; font-size: 0.85rem; font-weight: 600; }
+
+    /* ── FOOTNOTES ── */
+    .footnotes {
+      background: var(--white);
+      border-radius: 10px;
+      padding: 1.25rem 1.5rem;
+      box-shadow: var(--card-shadow);
+      margin-top: 2rem;
+    }
+    .footnotes h3 { font-size: 0.9rem; font-weight: 700; color: var(--tipton-navy); margin-bottom: 0.75rem; }
+    .footnotes p { font-size: 0.8rem; color: var(--muted); margin-bottom: 0.3rem; line-height: 1.5; }
+
+    /* ── RANKING NOTE ── */
+    .ranking-note {
+      background: #fff8f2;
+      border: 1px solid var(--tipton-orange);
+      border-radius: 8px;
+      padding: 0.85rem 1.25rem;
+      font-size: 0.84rem;
+      color: var(--text);
+      margin-bottom: 1.5rem;
+    }
+    .ranking-note strong { color: var(--tipton-orange); }
+
+    @media (max-width: 700px) {
+      header h1 { font-size: 1.55rem; }
+      .swot-grid { grid-template-columns: 1fr; }
+      .charts-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="badge">Competitive Intelligence Report · April 2026</div>
+  <h1><span>Tipton &amp; Coseley</span> Building Society<br>Peer Competitor Analysis</h1>
+  <p class="subtitle">A detailed comparison of the nine building societies ranked 23–31 by the Building Societies Association (March 2026 assets factsheet), prepared from the perspective of Tipton &amp; Coseley as Rank 27.</p>
+  <p class="meta">Sources: annual reports and accounts for each society (year ends as stated) · BSA March 2026 Assets Factsheet · Data as at April 2026</p>
+</header>
+
+<main>
+
+  <!-- ─── EXECUTIVE SUMMARY ─── -->
+  <div class="section-header">
+    <h2>Executive Summary</h2>
+    <div class="line"></div>
+  </div>
+
+  <div class="exec-summary">
+    <h3>Key Findings for Tipton &amp; Coseley (BSA Rank 27, £668.5m assets, Dec 2025)</h3>
+    <p>Tipton sits at the centre of a peer group spanning £534m (Vernon) to £864m (Marsden) in assets. This cohort of mutual building societies shares broadly similar business models — residential mortgage lending funded by retail savings — but exhibits material divergence in profitability, growth ambition and capital strategy.</p>
+    <ul>
+      <li><strong>Capital strength is Tipton's standout differentiator:</strong> a Tier 1 ratio of 23.3% is the highest in the peer group by a significant margin, providing exceptional resilience and strategic optionality. Marsden (20.5%) and Market Harborough (20.1%) are the next strongest.</li>
+      <li><strong>Profitability is the group's most pressing challenge:</strong> Tipton's £1.2m statutory PBT and £1.9m underlying NIM are below the peer median. Swansea (£6.2m PBT, 2.12% NIM) and Market Harborough (£3.6m, 2.5% NIM) set the benchmark for what is achievable in this asset size range.</li>
+      <li><strong>Gross lending at £107m is the lowest in the group</strong> despite Tipton's strong capital base — underscoring a strategic opportunity to deploy capital through measured lending growth.</li>
+      <li><strong>Cost discipline is competitive:</strong> Tipton's management expenses ratio of 1.64% is the second-best in the group (behind Swansea at 1.24%), demonstrating operational efficiency even while investing in infrastructure.</li>
+      <li><strong>Three societies face real stress:</strong> Loughborough recorded a pre-tax loss (£0.7m), Melton's statutory profit was minimal (£0.5m), and Mansfield's statutory result was a loss (Project Sherwood one-off costs) despite a £1.5m underlying profit.</li>
+    </ul>
+  </div>
+
+  <!-- ─── TIPTON AT A GLANCE ─── -->
+  <div class="section-header">
+    <h2>Tipton &amp; Coseley — 2025 KPIs at a Glance</h2>
+    <div class="line"></div>
+  </div>
+
+  <div class="stat-grid">
+    <div class="stat-card tipton">
+      <div class="label">Total Assets</div>
+      <div class="value">£669m</div>
+      <div class="sub">Dec 2025 · BSA Rank 27</div>
+    </div>
+    <div class="stat-card">
+      <div class="label">Net Interest Margin</div>
+      <div class="value">1.91%</div>
+      <div class="sub">Below peer median of 2.09%</div>
+    </div>
+    <div class="stat-card">
+      <div class="label">Tier 1 Capital</div>
+      <div class="value">23.3%</div>
+      <div class="sub">Highest in peer group</div>
+    </div>
+    <div class="stat-card tipton">
+      <div class="label">Profit Before Tax</div>
+      <div class="value">£1.2m</div>
+      <div class="sub">Underlying £1.7m · statutory</div>
+    </div>
+    <div class="stat-card">
+      <div class="label">Gross Lending</div>
+      <div class="value">£107m</div>
+      <div class="sub">Lowest in peer group</div>
+    </div>
+    <div class="stat-card">
+      <div class="label">Mgmt Expenses</div>
+      <div class="value">1.64%</div>
+      <div class="sub">2nd most efficient in group</div>
+    </div>
+    <div class="stat-card">
+      <div class="label">Liquid Assets</div>
+      <div class="value">20.7%</div>
+      <div class="sub">Strong liquidity buffer</div>
+    </div>
+    <div class="stat-card">
+      <div class="label">Total Savings</div>
+      <div class="value">£577m</div>
+      <div class="sub">Retail shares (member-funded)</div>
+    </div>
+  </div>
+
+  <!-- ─── LEAGUE TABLE ─── -->
+  <div class="section-header">
+    <h2>League Table — BSA Ranks 23–31</h2>
+    <div class="line"></div>
+  </div>
+
+  <div class="ranking-note">
+    <strong>Note on rankings:</strong> BSA March 2026 factsheet ranks are shown. These are based on the BSA's snapshot year-end data (typically Dec 2024 for December-year-end societies). Using the most recent annual report data (Dec 2025), <strong>Marsden (£864.4m) has overtaken Market Harborough (£808.4m)</strong> in asset size, though BSA still lists MHBS at rank 23 and Marsden at rank 24 based on their older snapshot data.
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>BSA Rank</th>
+          <th>Society</th>
+          <th>Year End</th>
+          <th>Total Assets</th>
+          <th>Mortgage Book</th>
+          <th>Total Savings</th>
+          <th>Gross Lending</th>
+          <th>PBT</th>
+          <th>NIM</th>
+          <th>Capital</th>
+          <th>Expenses/Assets</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>23</strong></td>
+          <td>Market Harborough BS</td>
+          <td>Dec 2025</td>
+          <td>£808m</td>
+          <td>£679m</td>
+          <td>£736m</td>
+          <td>£234m</td>
+          <td>£3.6m</td>
+          <td><span class="pill pill-green">2.50%</span></td>
+          <td>CET1 20.1%</td>
+          <td>2.00%</td>
+        </tr>
+        <tr>
+          <td><strong>24</strong></td>
+          <td>Marsden BS</td>
+          <td>Dec 2025</td>
+          <td>£864m</td>
+          <td>£719m</td>
+          <td>£789m</td>
+          <td>£172m</td>
+          <td>£3.4m</td>
+          <td><span class="pill pill-blue">2.00%</span></td>
+          <td>CET1 20.5%</td>
+          <td>1.47%</td>
+        </tr>
+        <tr>
+          <td><strong>25</strong></td>
+          <td>Melton BS</td>
+          <td>Dec 2025</td>
+          <td>£759m</td>
+          <td>£616m</td>
+          <td>£629m</td>
+          <td>£164m</td>
+          <td>£0.5m</td>
+          <td><span class="pill pill-amber">1.90%</span></td>
+          <td>CET1 13.6%</td>
+          <td>2.09%</td>
+        </tr>
+        <tr>
+          <td><strong>26</strong></td>
+          <td>Swansea BS</td>
+          <td>Dec 2025</td>
+          <td>£715m</td>
+          <td>£577m</td>
+          <td>£664m</td>
+          <td>£118m</td>
+          <td>£6.2m</td>
+          <td><span class="pill pill-green">2.12%</span></td>
+          <td>Gross cap 7.4%</td>
+          <td>1.24%</td>
+        </tr>
+        <tr class="tipton-row">
+          <td><strong>27</strong></td>
+          <td>Tipton &amp; Coseley BS</td>
+          <td>Dec 2025</td>
+          <td>£669m</td>
+          <td>£539m</td>
+          <td>£577m</td>
+          <td>£107m</td>
+          <td>£1.2m</td>
+          <td><span class="pill pill-amber">1.91%</span></td>
+          <td>Tier 1 23.3%</td>
+          <td>1.64%</td>
+        </tr>
+        <tr>
+          <td><strong>28</strong></td>
+          <td>Dudley BS</td>
+          <td>Mar 2025</td>
+          <td>£625m</td>
+          <td>£517m</td>
+          <td>£554m</td>
+          <td>£124m</td>
+          <td>£1.0m</td>
+          <td><span class="pill pill-green">2.15%</span></td>
+          <td>Gross cap 5.65%</td>
+          <td>2.01%</td>
+        </tr>
+        <tr>
+          <td><strong>29</strong></td>
+          <td>Loughborough BS</td>
+          <td>Oct 2025</td>
+          <td>£606m</td>
+          <td>£513m</td>
+          <td>£516m</td>
+          <td>£125m</td>
+          <td><span style="color:var(--red);font-weight:700">£(0.7)m</span></td>
+          <td><span class="pill pill-red">1.65%</span></td>
+          <td>n/d</td>
+          <td>1.68%</td>
+        </tr>
+        <tr>
+          <td><strong>30</strong></td>
+          <td>Mansfield BS</td>
+          <td>Dec 2025</td>
+          <td>£585m</td>
+          <td>£496m</td>
+          <td>£503m</td>
+          <td>£148m</td>
+          <td>£1.5m†</td>
+          <td><span class="pill pill-green">2.34%</span></td>
+          <td>Lev 5.84%</td>
+          <td>n/d</td>
+        </tr>
+        <tr>
+          <td><strong>31</strong></td>
+          <td>Vernon BS</td>
+          <td>Dec 2025</td>
+          <td>£534m</td>
+          <td>£440m</td>
+          <td>£475m</td>
+          <td>n/d</td>
+          <td>£2.8m</td>
+          <td><span class="pill pill-grey">n/d</span></td>
+          <td>n/d</td>
+          <td>n/d</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:0.8rem;color:var(--muted);margin-bottom:2rem;">† Mansfield underlying PBT; statutory result is a loss due to non-recurring Project Sherwood transformation costs. All data from each society's most recent published annual report and accounts.</p>
+
+  <!-- ─── CHARTS ─── -->
+  <div class="section-header">
+    <h2>Visual Comparison</h2>
+    <div class="line"></div>
+  </div>
+
+  <div class="charts-grid">
+    <div class="chart-card">
+      <h3>Net Interest Margin (%) — Most Recent Year</h3>
+      <div class="chart-wrapper">
+        <canvas id="nimChart" height="260"></canvas>
+      </div>
+    </div>
+    <div class="chart-card">
+      <h3>Total Assets (£m) — Most Recent Year</h3>
+      <div class="chart-wrapper">
+        <canvas id="assetsChart" height="260"></canvas>
+      </div>
+    </div>
+    <div class="chart-card">
+      <h3>Gross Lending (£m) — Most Recent Year</h3>
+      <div class="chart-wrapper">
+        <canvas id="lendingChart" height="260"></canvas>
+      </div>
+    </div>
+    <div class="chart-card">
+      <h3>Profit Before Tax (£m) — Most Recent Year</h3>
+      <div class="chart-wrapper">
+        <canvas id="pbtChart" height="260"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── DETAILED FINANCIAL COMPARISON ─── -->
+  <div class="section-header">
+    <h2>Detailed Financial Performance Comparison</h2>
+    <div class="line"></div>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Society</th>
+          <th>PBT</th>
+          <th>Net Interest Income</th>
+          <th>NIM</th>
+          <th>Mgmt Expenses/Assets</th>
+          <th>Gross Capital / Tier 1</th>
+          <th>Arrears</th>
+          <th>Gross Lending Growth</th>
+          <th>Asset Growth</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Market Harborough</strong></td>
+          <td>£3.62m</td>
+          <td>£20.5m</td>
+          <td>2.50%</td>
+          <td>2.00%</td>
+          <td>CET1 20.1% · Lev 8.6%</td>
+          <td>Stage 3: £5.6m; nil in possession</td>
+          <td>+17.0%</td>
+          <td>–6.3% (assets fell)</td>
+        </tr>
+        <tr>
+          <td><strong>Marsden</strong></td>
+          <td>£3.39m</td>
+          <td>n/d</td>
+          <td>2.00%</td>
+          <td>1.47%</td>
+          <td>CET1 20.5% · Lev 7.26%</td>
+          <td>0.14% of book</td>
+          <td>n/d</td>
+          <td>+8.6%</td>
+        </tr>
+        <tr>
+          <td><strong>Melton</strong></td>
+          <td>£0.5m (stat.) · £2.1m (underlying)</td>
+          <td>£14.1m</td>
+          <td>1.90%</td>
+          <td>2.09% (underlying 1.94%)</td>
+          <td>CET1 13.6%</td>
+          <td>2.04% (86 cases)</td>
+          <td>+3.2%</td>
+          <td>+3.9%</td>
+        </tr>
+        <tr>
+          <td><strong>Swansea</strong></td>
+          <td>£6.22m</td>
+          <td>£15.0m</td>
+          <td>2.12%</td>
+          <td>1.24%</td>
+          <td>Gross cap 7.4% · CET1 n/d</td>
+          <td>0.33% (2024: 0.32%)</td>
+          <td>n/d</td>
+          <td>+3.0%</td>
+        </tr>
+        <tr class="tipton-row">
+          <td><strong>Tipton &amp; Coseley</strong></td>
+          <td>£1.19m (stat.) · £1.7m (underlying)</td>
+          <td>£12.4m</td>
+          <td>1.91%</td>
+          <td>1.64%</td>
+          <td>Tier 1 23.3%</td>
+          <td>~15 cases; impairment cov. 0.25%</td>
+          <td>n/d</td>
+          <td>+0.8% (estimated)</td>
+        </tr>
+        <tr>
+          <td><strong>Dudley</strong></td>
+          <td>£1.04m (stat.) · £1.42m (underlying)</td>
+          <td>n/d</td>
+          <td>2.15%</td>
+          <td>2.01%</td>
+          <td>Gross cap 5.65% · Free cap 5.57%</td>
+          <td>5 cases (3+ months)</td>
+          <td>+12.2%</td>
+          <td>+8.0%</td>
+        </tr>
+        <tr>
+          <td><strong>Loughborough</strong></td>
+          <td>£(0.68)m (loss)</td>
+          <td>£9.6m</td>
+          <td>1.65%</td>
+          <td>1.68%</td>
+          <td>TCR met (all CET1)</td>
+          <td>3 cases ≥12 months; 2 in possession</td>
+          <td>+17.2%</td>
+          <td>–0.3%</td>
+        </tr>
+        <tr>
+          <td><strong>Mansfield</strong></td>
+          <td>£1.5m (underlying); stat. loss</td>
+          <td>n/d</td>
+          <td>2.34%</td>
+          <td>n/d (CIR 85.5%)</td>
+          <td>Leverage 5.84%</td>
+          <td>58 cases (2+ months); £8.49m balance</td>
+          <td>+10.6%</td>
+          <td>+6.6%</td>
+        </tr>
+        <tr>
+          <td><strong>Vernon</strong></td>
+          <td>£2.8m</td>
+          <td>n/d</td>
+          <td>n/d</td>
+          <td>n/d</td>
+          <td>n/d</td>
+          <td>n/d</td>
+          <td>n/d</td>
+          <td>+5.4%</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ─── PRODUCT CAPABILITY MATRIX ─── -->
+  <div class="section-header">
+    <h2>Product &amp; Capability Matrix</h2>
+    <div class="line"></div>
+  </div>
+
+  <div class="matrix-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th style="text-align:left;min-width:160px;">Capability</th>
+          <th>Mkt Harborough</th>
+          <th>Marsden</th>
+          <th>Melton</th>
+          <th>Swansea</th>
+          <th style="background:#1a4a6e;">Tipton</th>
+          <th>Dudley</th>
+          <th>Loughborough</th>
+          <th>Mansfield</th>
+          <th>Vernon</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Residential mortgages</td>
+          <td><span class="tick">✔</span></td>
+          <td><span class="tick">✔</span></td>
+          <td><span class="tick">✔</span></td>
+          <td><span class="tick">✔</span></td>
+          <td><span class="tick">✔</span></td>
+          <td><span class="tick">✔</span></td>
+          <td><span class="tick">✔</span></td>
+          <td><span class="tick">✔</span></td>
+          <td><span class="tick">✔</span></td>
+        </tr>
+        <tr>
+          <td>Buy-to-let mortgages</td>
+          <td><span class="tick">✔</span></td>
+          <td><span class="tick">✔</span></td>
+          <td><span class="tick">✔</span></td>
+          <td><span class="tick">✔</span></td>
+          <td><span class="tick">✔</span></td>
+          <td><span class="tick">✔</span></td>
+          <td><span class="tick">✔</span></td>
+          <td><span class="tick">✔</span></td>
+          <td><span class="tick">✔</span></td>
+        </tr>
+        <tr>
+          <td>Commercial / land lending</td>
+          <td><span class="tick">✔</span></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="tick">✔</span></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="cross">✗</span></td>
+        </tr>
+        <tr>
+          <td>Retirement / later life</td>
+          <td><span class="part">Part</span></td>
+          <td><span class="tick">✔</span></td>
+          <td><span class="part">Part</span></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="part">Part</span></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="part">Part</span></td>
+          <td><span class="cross">✗</span></td>
+        </tr>
+        <tr>
+          <td>National broker distribution</td>
+          <td><span class="tick">✔</span></td>
+          <td><span class="tick">✔</span></td>
+          <td><span class="tick">✔</span></td>
+          <td><span class="tick">✔</span></td>
+          <td><span class="tick">✔</span></td>
+          <td><span class="tick">✔</span></td>
+          <td><span class="tick">✔</span></td>
+          <td><span class="tick">✔</span></td>
+          <td><span class="tick">✔</span></td>
+        </tr>
+        <tr>
+          <td>Branch network</td>
+          <td><span class="part">2 branches</span></td>
+          <td><span class="tick">✔</span></td>
+          <td><span class="tick">✔</span></td>
+          <td><span class="tick">✔</span></td>
+          <td><span class="tick">✔</span></td>
+          <td><span class="tick">✔</span></td>
+          <td><span class="tick">✔</span></td>
+          <td><span class="tick">✔</span></td>
+          <td><span class="tick">✔</span></td>
+        </tr>
+        <tr>
+          <td>Online savings platform</td>
+          <td><span class="tick">✔</span></td>
+          <td><span class="tick">✔</span></td>
+          <td><span class="tick">✔</span></td>
+          <td><span class="tick">✔</span></td>
+          <td><span class="tick">✔</span></td>
+          <td><span class="tick">✔</span></td>
+          <td><span class="tick">✔</span></td>
+          <td><span class="tick">✔</span></td>
+          <td><span class="tick">✔</span></td>
+        </tr>
+        <tr>
+          <td>ISA / Cash ISA</td>
+          <td><span class="tick">✔</span></td>
+          <td><span class="tick">✔</span></td>
+          <td><span class="tick">✔</span></td>
+          <td><span class="tick">✔</span></td>
+          <td><span class="tick">✔</span></td>
+          <td><span class="tick">✔</span></td>
+          <td><span class="tick">✔</span></td>
+          <td><span class="tick">✔</span></td>
+          <td><span class="tick">✔</span></td>
+        </tr>
+        <tr>
+          <td>Offset mortgages</td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="cross">✗</span></td>
+        </tr>
+        <tr>
+          <td>Sunday Times Best Places to Work</td>
+          <td><span class="tick">✔ 2025</span></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="cross">✗</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ─── INDIVIDUAL SOCIETY PROFILES ─── -->
+  <div class="section-header">
+    <h2>Individual Society Profiles</h2>
+    <div class="line"></div>
+  </div>
+
+  <div class="profiles-grid">
+
+    <!-- TIPTON -->
+    <div class="profile-card tipton-card">
+      <div class="profile-card-header">
+        <div>
+          <div class="rank">BSA Rank 27 · West Midlands · Dec 2025</div>
+          <div class="name">Tipton &amp; Coseley BS</div>
+        </div>
+        <div class="assets"><strong>£669m</strong>total assets</div>
+      </div>
+      <div class="profile-card-body">
+        <div class="profile-fact"><span class="pf-label">PBT (statutory)</span><span class="pf-val">£1.19m</span></div>
+        <div class="profile-fact"><span class="pf-label">PBT (underlying)</span><span class="pf-val">£1.7m</span></div>
+        <div class="profile-fact"><span class="pf-label">NIM</span><span class="pf-val">1.91%</span></div>
+        <div class="profile-fact"><span class="pf-label">Gross lending</span><span class="pf-val">£107m</span></div>
+        <div class="profile-fact"><span class="pf-label">Mortgage book</span><span class="pf-val">£538.7m</span></div>
+        <div class="profile-fact"><span class="pf-label">Total savings</span><span class="pf-val">£576.9m (shares)</span></div>
+        <div class="profile-fact"><span class="pf-label">Tier 1 capital</span><span class="pf-val">23.3% <span class="pill pill-green">Highest</span></span></div>
+        <div class="profile-fact"><span class="pf-label">Mgmt expenses</span><span class="pf-val">1.64% <span class="pill pill-green">2nd best</span></span></div>
+        <div class="profile-fact"><span class="pf-label">Liquid assets</span><span class="pf-val">20.7%</span></div>
+        <div class="profile-fact"><span class="pf-label">Reserves</span><span class="pf-val">£54.0m</span></div>
+        <div class="profile-narrative">Tipton's defining characteristic is its fortress balance sheet — a Tier 1 ratio of 23.3% is exceptional for a building society of this size, built entirely from retained profits. The tension in the 2025 results is between this capital strength and a profit outturn that, at £1.2m statutory, is the thinnest in the peer group (excluding Loughborough's loss). NIM of 1.91% and gross lending of £107m suggest the balance sheet is not yet generating the returns commensurate with its capital base. The underlying/statutory profit split signals some one-off drag. Management expenses at 1.64% are competitive and a genuine strength. The strategic question for the Board is how to convert capital strength into sustainable profitability — whether through lending growth, mortgage repricing or product diversification.</div>
+      </div>
+    </div>
+
+    <!-- MARKET HARBOROUGH -->
+    <div class="profile-card">
+      <div class="profile-card-header">
+        <div>
+          <div class="rank">BSA Rank 23 · Leicestershire · Dec 2025</div>
+          <div class="name">Market Harborough BS</div>
+        </div>
+        <div class="assets"><strong>£808m</strong>total assets</div>
+      </div>
+      <div class="profile-card-body">
+        <div class="profile-fact"><span class="pf-label">PBT</span><span class="pf-val">£3.62m (2024: £3.49m)</span></div>
+        <div class="profile-fact"><span class="pf-label">NIM</span><span class="pf-val">2.50% <span class="pill pill-green">Highest in group</span></span></div>
+        <div class="profile-fact"><span class="pf-label">Net interest income</span><span class="pf-val">£20.5m</span></div>
+        <div class="profile-fact"><span class="pf-label">Gross lending</span><span class="pf-val">£234m <span class="pill pill-green">Highest</span></span></div>
+        <div class="profile-fact"><span class="pf-label">Mortgage book</span><span class="pf-val">£679.0m</span></div>
+        <div class="profile-fact"><span class="pf-label">Total savings</span><span class="pf-val">£736m (shares + wholesale)</span></div>
+        <div class="profile-fact"><span class="pf-label">CET1</span><span class="pf-val">20.1% · Leverage 8.6%</span></div>
+        <div class="profile-fact"><span class="pf-label">Mgmt expenses</span><span class="pf-val">2.00%</span></div>
+        <div class="profile-fact"><span class="pf-label">Gross capital</span><span class="pf-val">8.5% of shares &amp; borrowings</span></div>
+        <div class="profile-fact"><span class="pf-label">Assets (2024)</span><span class="pf-val">£863m → £808m (–6.3%)</span></div>
+        <div class="profile-narrative">MHBS is the standout performer on NIM (2.5%) and gross lending (£234m), having pursued a deliberate national growth strategy since 2022. However, 2025 saw a significant contraction in total assets (from £863m to £808m), driven by repayment of £46.6m TFSME funding and a £14m fall in retail deposits — a reversal from the prior year's dramatic +19.4% growth. This deleveraging, while planned, means MHBS now ranks below Marsden by asset size on Dec 2025 figures. Cost growth has been a feature of the expansion phase (management expenses 2.0% vs 1.8% in 2024), but the NIM trajectory (2.5% vs 2.3%) shows pricing discipline. Best Places to Work recognition (2nd consecutive year) signals strong culture investment.</div>
+      </div>
+    </div>
+
+    <!-- MARSDEN -->
+    <div class="profile-card">
+      <div class="profile-card-header">
+        <div>
+          <div class="rank">BSA Rank 24 · Lancashire · Dec 2025</div>
+          <div class="name">Marsden BS</div>
+        </div>
+        <div class="assets"><strong>£864m</strong>total assets</div>
+      </div>
+      <div class="profile-card-body">
+        <div class="profile-fact"><span class="pf-label">PBT (statutory)</span><span class="pf-val">£3.39m</span></div>
+        <div class="profile-fact"><span class="pf-label">PAT (underlying)</span><span class="pf-val">£3.26m (post-tax)</span></div>
+        <div class="profile-fact"><span class="pf-label">NIM</span><span class="pf-val">2.00% (+0.23% on 2024)</span></div>
+        <div class="profile-fact"><span class="pf-label">Gross lending</span><span class="pf-val">£171.5m</span></div>
+        <div class="profile-fact"><span class="pf-label">Mortgage book</span><span class="pf-val">£719.0m (+8.7%)</span></div>
+        <div class="profile-fact"><span class="pf-label">Total savings</span><span class="pf-val">£788.9m shares (+8.9%)</span></div>
+        <div class="profile-fact"><span class="pf-label">Core Tier 1 solvency</span><span class="pf-val">20.53% · Leverage 7.26%</span></div>
+        <div class="profile-fact"><span class="pf-label">Mgmt expenses</span><span class="pf-val">1.47% <span class="pill pill-green">Best efficiency</span></span></div>
+        <div class="profile-fact"><span class="pf-label">Arrears</span><span class="pf-val">0.14% of book <span class="pill pill-green">Lowest</span></span></div>
+        <div class="profile-narrative">Marsden is now — on latest data — the largest society in this peer group, having grown assets 8.6% to £864m through a combination of strong mortgage growth (+8.7%) and inflows of retail savings (+8.9%). The NIM improvement from 1.77% to 2.00% over five years reflects steady repricing discipline. Arrears at 0.14% are the lowest in the group and management expenses of 1.47% are the best-in-class efficiency ratio. Marsden's combination of top-quartile efficiency, capital strength and asset quality makes it the most formidable all-round peer for Tipton — it is doing more with less cost and with better asset quality.</div>
+      </div>
+    </div>
+
+    <!-- MELTON -->
+    <div class="profile-card">
+      <div class="profile-card-header">
+        <div>
+          <div class="rank">BSA Rank 25 · Leicestershire · Dec 2025</div>
+          <div class="name">Melton BS</div>
+        </div>
+        <div class="assets"><strong>£759m</strong>total assets</div>
+      </div>
+      <div class="profile-card-body">
+        <div class="profile-fact"><span class="pf-label">PBT (statutory)</span><span class="pf-val">£0.52m</span></div>
+        <div class="profile-fact"><span class="pf-label">PBT (underlying)</span><span class="pf-val">£2.05m</span></div>
+        <div class="profile-fact"><span class="pf-label">NIM</span><span class="pf-val">1.90% (2024: 1.75%)</span></div>
+        <div class="profile-fact"><span class="pf-label">Net interest income</span><span class="pf-val">£14.1m</span></div>
+        <div class="profile-fact"><span class="pf-label">Gross lending</span><span class="pf-val">£164m (+3.2%)</span></div>
+        <div class="profile-fact"><span class="pf-label">Mortgage book</span><span class="pf-val">£615.7m</span></div>
+        <div class="profile-fact"><span class="pf-label">Retail savings</span><span class="pf-val">£629.1m (–0.9%)</span></div>
+        <div class="profile-fact"><span class="pf-label">CET1</span><span class="pf-val">13.6% <span class="pill pill-amber">Lowest in group</span></span></div>
+        <div class="profile-fact"><span class="pf-label">Mgmt expenses</span><span class="pf-val">2.09% (underlying 1.94%)</span></div>
+        <div class="profile-fact"><span class="pf-label">Arrears</span><span class="pf-val">2.04% (86 cases)</span></div>
+        <div class="profile-narrative">Melton's 2025 results reveal a society under material financial stress. The CET1 ratio of 13.6% (down from 14.1%) is the lowest in the peer group and below the level that would typically be considered comfortable. The gap between underlying (£2.05m) and statutory profit (£0.52m) — a difference of £1.5m — reflects non-recurring charges that are stripping out the thin returns. Arrears of 2.04% are the highest in the group, adding a credit risk dimension to the capital pressure. Retail savings fell 0.9%, suggesting pricing competition or member attrition. The NIM improvement (from 1.75% to 1.90%) is a positive trajectory but the starting point remains below peers.</div>
+      </div>
+    </div>
+
+    <!-- SWANSEA -->
+    <div class="profile-card">
+      <div class="profile-card-header">
+        <div>
+          <div class="rank">BSA Rank 26 · Wales · Dec 2025</div>
+          <div class="name">Swansea BS</div>
+        </div>
+        <div class="assets"><strong>£715m</strong>total assets</div>
+      </div>
+      <div class="profile-card-body">
+        <div class="profile-fact"><span class="pf-label">PBT</span><span class="pf-val">£6.22m <span class="pill pill-green">Highest in group</span></span></div>
+        <div class="profile-fact"><span class="pf-label">NIM</span><span class="pf-val">2.12%</span></div>
+        <div class="profile-fact"><span class="pf-label">Net interest income</span><span class="pf-val">£14.96m</span></div>
+        <div class="profile-fact"><span class="pf-label">Gross lending</span><span class="pf-val">£117.5m (est.)</span></div>
+        <div class="profile-fact"><span class="pf-label">Mortgage book</span><span class="pf-val">£576.9m</span></div>
+        <div class="profile-fact"><span class="pf-label">Total savings</span><span class="pf-val">£663.9m (shares + deposits)</span></div>
+        <div class="profile-fact"><span class="pf-label">Gross capital</span><span class="pf-val">7.40% of shares &amp; borrowings</span></div>
+        <div class="profile-fact"><span class="pf-label">CET1 capital</span><span class="pf-val">£48.0m (no Tier 2)</span></div>
+        <div class="profile-fact"><span class="pf-label">Mgmt expenses</span><span class="pf-val">1.24% <span class="pill pill-green">Best in group</span></span></div>
+        <div class="profile-fact"><span class="pf-label">Arrears</span><span class="pf-val">0.33% (2024: 0.32%)</span></div>
+        <div class="profile-narrative">Swansea is the most profitable society in the group on an absolute basis (£6.2m PBT) and the most cost-efficient (expenses ratio 1.24%). This combination — strong NIM, low costs, low arrears — represents the model that peers including Tipton should aspire to. Swansea's advantage appears to reflect its established position in the Welsh market and a conservative, high-quality mortgage book. The gross capital ratio of 7.4% (lower than Tipton's Tier 1 of 23.3%) reflects a more capital-efficient balance sheet — Swansea is generating £6.2m profit on a £715m book, whereas Tipton generates £1.2m on £669m. From Tipton's perspective, Swansea demonstrates that high profitability is achievable in this asset size range with the right lending mix and cost discipline.</div>
+      </div>
+    </div>
+
+    <!-- DUDLEY -->
+    <div class="profile-card">
+      <div class="profile-card-header">
+        <div>
+          <div class="rank">BSA Rank 28 · West Midlands · Mar 2025</div>
+          <div class="name">Dudley BS</div>
+        </div>
+        <div class="assets"><strong>£625m</strong>total assets</div>
+      </div>
+      <div class="profile-card-body">
+        <div class="profile-fact"><span class="pf-label">PBT (statutory)</span><span class="pf-val">£1.04m (2024: £1.78m)</span></div>
+        <div class="profile-fact"><span class="pf-label">PBT (underlying)</span><span class="pf-val">£1.42m (2024: £2.44m)</span></div>
+        <div class="profile-fact"><span class="pf-label">NIM</span><span class="pf-val">2.15% (2024: 2.13%)</span></div>
+        <div class="profile-fact"><span class="pf-label">Gross lending</span><span class="pf-val">£124.3m (+12.2%)</span></div>
+        <div class="profile-fact"><span class="pf-label">Mortgage book</span><span class="pf-val">£517.2m (+8.5%)</span></div>
+        <div class="profile-fact"><span class="pf-label">Total savings</span><span class="pf-val">£554.0m (shares –1.1%)</span></div>
+        <div class="profile-fact"><span class="pf-label">Gross capital</span><span class="pf-val">5.65% · Free cap 5.57%</span></div>
+        <div class="profile-fact"><span class="pf-label">Regulatory capital</span><span class="pf-val">£32.8m</span></div>
+        <div class="profile-fact"><span class="pf-label">Mgmt expenses</span><span class="pf-val">2.01%</span></div>
+        <div class="profile-fact"><span class="pf-label">Arrears (3+ months)</span><span class="pf-val">5 cases</span></div>
+        <div class="profile-narrative">Dudley is Tipton's closest geographic neighbour and direct competitor in the West Midlands market. Despite a March year-end, 2025 figures show decent NIM (2.15%) and strong lending growth (+12.2%), but profitability is declining (statutory PBT fell from £1.78m to £1.04m year-on-year). The gross capital ratio of 5.65% is meaningfully lower than Tipton's 23.3% Tier 1 — Dudley is more capital-constrained and operates with a thinner capital buffer. Management expenses at 2.01% are above the peer median. Dudley's ability to grow lending at 12.2% despite these constraints is notable and may reflect a more aggressive pricing stance in the shared West Midlands lending market.</div>
+      </div>
+    </div>
+
+    <!-- LOUGHBOROUGH -->
+    <div class="profile-card">
+      <div class="profile-card-header">
+        <div>
+          <div class="rank">BSA Rank 29 · Leicestershire · Oct 2025</div>
+          <div class="name">Loughborough BS</div>
+        </div>
+        <div class="assets"><strong>£606m</strong>total assets</div>
+      </div>
+      <div class="profile-card-body">
+        <div class="profile-fact"><span class="pf-label">PBT</span><span class="pf-val"><span style="color:var(--red);font-weight:700">£(0.68)m loss</span></span></div>
+        <div class="profile-fact"><span class="pf-label">NIM</span><span class="pf-val">1.65% <span class="pill pill-red">Lowest in group</span></span></div>
+        <div class="profile-fact"><span class="pf-label">Net interest income</span><span class="pf-val">£9.60m</span></div>
+        <div class="profile-fact"><span class="pf-label">Gross lending</span><span class="pf-val">£125m (+17.2%)</span></div>
+        <div class="profile-fact"><span class="pf-label">Mortgage book</span><span class="pf-val">£513.1m</span></div>
+        <div class="profile-fact"><span class="pf-label">Total savings</span><span class="pf-val">£516m shares + £59m other</span></div>
+        <div class="profile-fact"><span class="pf-label">Reserves</span><span class="pf-val">£26.0m</span></div>
+        <div class="profile-fact"><span class="pf-label">Mgmt expenses</span><span class="pf-val">1.68%</span></div>
+        <div class="profile-fact"><span class="pf-label">BoE replacement funding</span><span class="pf-val">£59.4m (in "other customers")</span></div>
+        <div class="profile-fact"><span class="pf-label">Arrears (≥12 months)</span><span class="pf-val">3 cases; 2 in possession</span></div>
+        <div class="profile-narrative">Loughborough is the most financially stressed society in the group, recording a pre-tax loss of £0.68m in the year ended October 2025. NIM of 1.65% is the lowest in the group — substantially below Tipton's 1.91% — reflecting the drag of TFSME-replacement funding (£59.4m categorised under amounts owed to other customers) at above-market rates, and wider margin compression during the rate-cutting cycle. Despite the loss, gross lending grew 17.2%, suggesting the society is pursuing growth as part of its recovery strategy. The modest reserve base (£26m) limits headroom. From Tipton's perspective, Loughborough illustrates the consequences of entering the falling-rate environment with insufficient margin buffer — a risk Tipton should monitor actively.</div>
+      </div>
+    </div>
+
+    <!-- MANSFIELD -->
+    <div class="profile-card">
+      <div class="profile-card-header">
+        <div>
+          <div class="rank">BSA Rank 30 · Nottinghamshire · Dec 2025</div>
+          <div class="name">Mansfield BS</div>
+        </div>
+        <div class="assets"><strong>£585m</strong>total assets</div>
+      </div>
+      <div class="profile-card-body">
+        <div class="profile-fact"><span class="pf-label">PBT (underlying)</span><span class="pf-val">£1.5m (2024: £3.2m)</span></div>
+        <div class="profile-fact"><span class="pf-label">PBT (statutory)</span><span class="pf-val">Loss (Project Sherwood costs)</span></div>
+        <div class="profile-fact"><span class="pf-label">NIM</span><span class="pf-val">2.34% (2024: 2.37%)</span></div>
+        <div class="profile-fact"><span class="pf-label">Gross lending</span><span class="pf-val">£148.4m (record)</span></div>
+        <div class="profile-fact"><span class="pf-label">Mortgage book</span><span class="pf-val">£495.5m (+10.6%)</span></div>
+        <div class="profile-fact"><span class="pf-label">Total savings</span><span class="pf-val">£503m (shares + wholesale)</span></div>
+        <div class="profile-fact"><span class="pf-label">Leverage ratio</span><span class="pf-val">5.84% (2024: 6.51%)</span></div>
+        <div class="profile-fact"><span class="pf-label">Reserves</span><span class="pf-val">£37.7m</span></div>
+        <div class="profile-fact"><span class="pf-label">Arrears (2+ months)</span><span class="pf-val">58 cases; £8.49m balance</span></div>
+        <div class="profile-fact"><span class="pf-label">Underlying CIR</span><span class="pf-val">85.54%</span></div>
+        <div class="profile-narrative">Mansfield presents a nuanced picture: a strong NIM (2.34%, second-highest in the group), record gross lending (£148.4m) and solid mortgage growth (+10.6%), but materially declining underlying profit (£1.5m vs £3.2m in 2024) and a statutory loss due to Project Sherwood transformation costs. The leverage ratio compression (6.51% → 5.84%) reflects the pace of growth consuming capital. Arrears at 58 cases (2+ months) with a £8.49m balance are the highest in absolute terms. The cost-income ratio of 85.54% underlying is elevated. Mansfield is growing at pace but needs to demonstrate that Project Sherwood investment delivers efficiency benefits — otherwise a high-NIM, high-growth, high-cost society with rising arrears is not a sustainable model.</div>
+      </div>
+    </div>
+
+    <!-- VERNON -->
+    <div class="profile-card">
+      <div class="profile-card-header">
+        <div>
+          <div class="rank">BSA Rank 31 · Stockport / Greater Manchester · Dec 2025</div>
+          <div class="name">Vernon BS</div>
+        </div>
+        <div class="assets"><strong>£534m</strong>total assets</div>
+      </div>
+      <div class="profile-card-body">
+        <div class="profile-fact"><span class="pf-label">PBT</span><span class="pf-val">£2.8m (+5.7% on 2024)</span></div>
+        <div class="profile-fact"><span class="pf-label">Total assets</span><span class="pf-val">£534m (+5.4%)</span></div>
+        <div class="profile-fact"><span class="pf-label">Mortgage book</span><span class="pf-val">£439.5m (+4.6%)</span></div>
+        <div class="profile-fact"><span class="pf-label">Retail savings</span><span class="pf-val">£474.9m (+6.2%)</span></div>
+        <div class="profile-fact"><span class="pf-label">NIM</span><span class="pf-val">n/d (full accounts not published online)</span></div>
+        <div class="profile-fact"><span class="pf-label">Capital ratios</span><span class="pf-val">n/d</span></div>
+        <div class="profile-fact"><span class="pf-label">Management expenses</span><span class="pf-val">n/d</span></div>
+        <div class="profile-fact"><span class="pf-label">Customer satisfaction</span><span class="pf-val">98.2% · NPS 92</span></div>
+        <div class="profile-narrative">Vernon is the smallest society in the group by assets (£534m) and the most opaque from an external data perspective — their 2025 Annual Review appears embedded as a flipbook on their website, with full accounts not available in downloadable form at the time of this analysis. From press releases: Vernon grew assets 5.4%, mortgages 4.6% and savings 6.2%, generating £2.8m PBT — a solid performance for the group's smallest member. Exceptional customer satisfaction (98.2%) and a NPS of 92 suggest strong member loyalty and service culture. The society celebrated two milestones in 2025 (not specified publicly). Without capital, NIM or expenses data, a full peer comparison is not possible.</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ─── SWOT ANALYSIS ─── -->
+  <div class="section-header">
+    <h2>SWOT Analysis — Tipton &amp; Coseley Perspective</h2>
+    <div class="line"></div>
+  </div>
+
+  <div class="swot-grid">
+    <div class="swot-box strengths">
+      <h4>Strengths</h4>
+      <ul>
+        <li><strong>Best-in-class capital strength:</strong> Tier 1 of 23.3% is the highest in the peer group and provides an exceptional buffer against stress — built entirely from retained profits over decades as a mutual.</li>
+        <li><strong>Competitive cost efficiency:</strong> management expenses ratio of 1.64% is second only to Swansea (1.24%) — demonstrating strong operational discipline in a challenging revenue environment.</li>
+        <li><strong>Strong liquidity position:</strong> liquid assets at 20.7% provides substantial resilience and flexibility, well above regulatory minimums.</li>
+        <li><strong>Established West Midlands franchise:</strong> a proven brand and branch network in a densely populated lending market, with long-standing member relationships.</li>
+        <li><strong>Conservative arrears profile:</strong> impairment coverage of 0.25% and limited arrears cases reflect a high-quality, prudently underwritten mortgage book.</li>
+      </ul>
+    </div>
+    <div class="swot-box weaknesses">
+      <h4>Weaknesses</h4>
+      <ul>
+        <li><strong>Lowest profitability (ex-Loughborough):</strong> £1.2m statutory PBT on £669m assets implies a return on assets of approximately 0.18% — the weakest in the group among profitable societies.</li>
+        <li><strong>Lowest gross lending (£107m):</strong> Tipton writes the least new business in the peer group, meaning capital is accumulating faster than it is being deployed.</li>
+        <li><strong>NIM below peer median:</strong> at 1.91%, Tipton's margin lags Swansea (2.12%), Dudley (2.15%), Mansfield (2.34%) and Market Harborough (2.50%) — suggesting pricing restraint or unfavourable book mix.</li>
+        <li><strong>Gap between statutory and underlying profit:</strong> non-recurring items are depressing the statutory number; transparency on the nature of these charges is important for the Board's tracking of underlying earnings power.</li>
+        <li><strong>Limited geographic diversification:</strong> concentration in the West Midlands residential market creates a single-geography credit risk exposure.</li>
+      </ul>
+    </div>
+    <div class="swot-box opportunities">
+      <h4>Opportunities</h4>
+      <ul>
+        <li><strong>Deploy capital through lending growth:</strong> with a Tier 1 ratio of 23.3%, Tipton has substantial headroom to grow the mortgage book without approaching regulatory minimums — each £100m of new lending is well within capital capacity.</li>
+        <li><strong>NIM improvement through mortgage repricing:</strong> as fixed-rate mortgages mature and re-fix in a normalising rate environment, Tipton has the opportunity to improve portfolio yield. Peers like MHBS (2.5%) demonstrate what is achievable.</li>
+        <li><strong>Product expansion (later life / self-build / commercial):</strong> several peers have diversified into adjacent products that command higher margins; Tipton's capital position affords the risk appetite to explore selectively.</li>
+        <li><strong>Broker distribution expansion:</strong> increasing the share of national broker-introduced lending could diversify origination away from branch-reliance and support volume growth.</li>
+        <li><strong>Member retention in savings:</strong> as MHBS and others see retail deposit outflows, Tipton has an opportunity to capture flows through competitive product positioning.</li>
+      </ul>
+    </div>
+    <div class="swot-box threats">
+      <h4>Threats</h4>
+      <ul>
+        <li><strong>Rate environment compression:</strong> with Bank Rate reducing, NIM pressure across the sector is intensifying — Loughborough's loss illustrates the extreme case. Tipton's current 1.91% NIM leaves limited room for further compression before profitability becomes critical.</li>
+        <li><strong>Dudley competition in the West Midlands:</strong> Dudley (BSA rank 28) operates in the same geographic market and grew lending 12.2% in the year — potentially capturing business that could have come to Tipton.</li>
+        <li><strong>Savings market competition:</strong> larger banks and fintech challengers continue to compete aggressively for retail savings balances; Tipton's savings book (£577m) is the foundation of its balance sheet and must be defended.</li>
+        <li><strong>Sustained low profitability eroding capital accumulation:</strong> at £1.2m PBT, Tipton's capital accretion through retained earnings is minimal — the long-term trajectory of the Tier 1 ratio depends on sustained earnings recovery.</li>
+        <li><strong>Regulatory capital floor tightening:</strong> while current capital ratios are ample, any future changes to IRB/standardised floor rules or Pillar 2A add-ons could affect the risk-adjusted capital picture.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ─── STRATEGIC IMPLICATIONS ─── -->
+  <div class="section-header">
+    <h2>Strategic Implications for Tipton &amp; Coseley</h2>
+    <div class="line"></div>
+  </div>
+
+  <div class="implication-grid">
+    <div class="implication-card">
+      <h4>1. Capital — From Fortress to Engine</h4>
+      <p>A Tier 1 ratio of 23.3% is the most compelling balance sheet advantage in the peer group. No other society has this degree of headroom. The strategic priority is converting this capital into earnings — not through reckless growth, but through a disciplined lending growth plan that is justified to the Board on risk-adjusted returns. A 10–15% increase in gross lending (to £120–125m) would be modest relative to peers like Dudley (£124m) and Loughborough (£125m), and well within capital capacity.</p>
+    </div>
+    <div class="implication-card">
+      <h4>2. NIM — Closing the Gap on Peers</h4>
+      <p>The 21–59 basis point NIM gap to peers like Swansea (2.12%), Dudley (2.15%) and Mansfield (2.34%) represents a significant earnings opportunity. Even closing half the gap to the peer median (currently ~2.09%) would add approximately £0.7–0.9m to annual NIM income. This requires analysis of: product pricing vs. peers; the fixed-rate book maturity profile; and origination channel mix. Swansea demonstrates that a 1.24% expenses ratio and 2.12% NIM on a similar-sized book generates £6.2m PBT — Tipton should develop a multi-year NIM improvement roadmap.</p>
+    </div>
+    <div class="implication-card">
+      <h4>3. Cost Efficiency — Protect, Don't Sacrifice</h4>
+      <p>Tipton's 1.64% management expenses ratio is genuinely competitive and should not be degraded through expansion. Any lending growth or product investment programme must be costed to ensure the expenses ratio does not creep above 1.75–1.80% — the zone where several peers (Melton 2.09%, MHBS 2.00%, Dudley 2.01%) are operating. The goal is more income on a flat cost base, not cost-cutting to compensate for thin margins.</p>
+    </div>
+    <div class="implication-card">
+      <h4>4. West Midlands Positioning vs. Dudley</h4>
+      <p>Dudley's 12.2% gross lending growth in 2025 (to £124.3m) in the shared West Midlands market is a direct competitive signal. Dudley is growing faster than Tipton in Tipton's home market, with a lower capital base and declining profitability — suggesting pricing competition may be intensifying. Tipton should analyse its mortgage product positioning relative to Dudley and whether broker relationships in the region are being maintained or lost. A 5-year view of Tipton's market share in the West Midlands would be a valuable Board metric.</p>
+    </div>
+    <div class="implication-card">
+      <h4>5. Monitor Melton and Loughborough for Tail Risk</h4>
+      <p>Two societies in the peer group are under real financial pressure: Melton (CET1 13.6%, arrears 2.04%, statutory profit £0.5m) and Loughborough (pre-tax loss, NIM 1.65%, BoE replacement funding drag). Neither is in acute distress, but both illustrate how quickly pressure can accumulate in a falling-rate environment with a thinner capital buffer. From a prudential perspective, Tipton's Board should understand that its own capital position is genuinely differentiated — and that the scenarios currently affecting these peers (rate compression, cost growth, arrears drift) are plausible risks for Tipton over a 3-5 year horizon if the NIM trajectory is not managed.</p>
+    </div>
+    <div class="implication-card">
+      <h4>6. Benchmarking the Benchmark — Target Marsden</h4>
+      <p>Marsden (BSA rank 24, £864m assets, 2.00% NIM, 1.47% expenses, 0.14% arrears, 8.6% asset growth) represents the most balanced all-round performance in the peer group. It is not the most profitable (Swansea), nor the best-capitalised (Tipton), nor the fastest-growing (MHBS). But it is consistently strong across all dimensions. For Tipton's 5-year planning horizon, Marsden-style outcomes — NIM ~2.0%, expenses ~1.5–1.6%, asset growth ~8–10%, arrears <0.3% — represent a credible and achievable target state, achievable within Tipton's existing capital envelope.</p>
+    </div>
+  </div>
+
+  <!-- ─── DATA SOURCES ─── -->
+  <div class="footnotes">
+    <h3>Data Sources &amp; Year-End Dates</h3>
+    <p><strong>Year ends used:</strong> Market Harborough (Dec 2025, downloaded Apr 2026) · Marsden (Dec 2025) · Melton (Dec 2025) · Swansea (Dec 2025) · Tipton &amp; Coseley (Dec 2025) · Dudley (March 2025) · Loughborough (October 2025) · Mansfield (Dec 2025) · Vernon (Dec 2025 — press release only, full accounts not available online at time of preparation)</p>
+    <p><strong>BSA ranking reference:</strong> Building Societies Association Assets Factsheet, March 2026 (reflects earlier snapshot data — rankings are based on BSA year-end figures which may differ from most recent annual report totals).</p>
+    <p><strong>NIM methodology:</strong> Net interest income ÷ mean total assets (average of opening and closing balance sheet). Where societies report NIM directly in their KPI table (Tipton 1.91%, Melton 1.90%, Marsden 2.00%, Mansfield 2.34%, Dudley 2.15%, MHBS 2.50%), those figures are used. Swansea and Loughborough NIM calculated from income statement and balance sheet data.</p>
+    <p><strong>Savings figures:</strong> represent member shares (retail savings) plus, where material, amounts owed to other customers (non-retail deposits). MHBS savings £736m = shares £700.5m + other customers £35.9m. Swansea savings £664m = shares £605.4m + other deposits £58.5m.</p>
+    <p><strong>Capital metrics:</strong> Different societies report capital in different formats — Tier 1 ratio (Tipton), CET1 ratio (MHBS, Marsden, Melton), gross capital as % of shares and borrowings (Swansea, Dudley, MHBS), leverage ratio (Mansfield). These are not directly comparable and readers should refer to individual annual reports for full capital adequacy disclosures.</p>
+    <p><strong>Mansfield PBT:</strong> underlying £1.5m excludes Project Sherwood one-off transformation costs; statutory result is a loss. Melton underlying PBT £2.05m vs statutory £0.52m. Dudley underlying PBT £1.42m vs statutory £1.04m. Tipton underlying PBT £1.7m vs statutory £1.19m.</p>
+    <p><strong>Prepared by:</strong> Internal analysis based on publicly available annual reports. For Board use. April 2026.</p>
+  </div>
+
+</main>
+
+<script>
+  const societies = [
+    'Mkt Harborough','Marsden','Melton','Swansea','Tipton','Dudley','Loughborough','Mansfield','Vernon'
+  ];
+  const isTimpton = [false,false,false,false,true,false,false,false,false];
+  const navy = '#0d2b45';
+  const orange = '#e06a1a';
+  const light = '#aec6de';
+
+  const barColors = isTimpton.map(t => t ? orange : navy);
+  const barColorsLight = isTimpton.map(t => t ? orange : light);
+
+  // ── NIM CHART ──
+  const nimData = [2.50, 2.00, 1.90, 2.12, 1.91, 2.15, 1.65, 2.34, null];
+  new Chart(document.getElementById('nimChart'), {
+    type: 'bar',
+    data: {
+      labels: societies,
+      datasets: [{
+        label: 'NIM (%)',
+        data: nimData,
+        backgroundColor: barColors,
+        borderRadius: 4,
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          callbacks: {
+            label: ctx => ctx.raw !== null ? ctx.raw.toFixed(2) + '%' : 'n/d'
+          }
+        }
+      },
+      scales: {
+        y: {
+          beginAtZero: false,
+          min: 1.4,
+          max: 2.7,
+          ticks: { callback: v => v.toFixed(1) + '%' },
+          grid: { color: '#e8edf3' }
+        },
+        x: { grid: { display: false }, ticks: { font: { size: 11 } } }
+      }
+    }
+  });
+
+  // ── ASSETS CHART ──
+  const assetsData = [808, 864, 759, 715, 669, 625, 606, 585, 534];
+  new Chart(document.getElementById('assetsChart'), {
+    type: 'bar',
+    data: {
+      labels: societies,
+      datasets: [{
+        label: 'Total Assets (£m)',
+        data: assetsData,
+        backgroundColor: barColors,
+        borderRadius: 4,
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: { display: false },
+        tooltip: { callbacks: { label: ctx => '£' + ctx.raw + 'm' } }
+      },
+      scales: {
+        y: {
+          beginAtZero: false,
+          min: 450,
+          ticks: { callback: v => '£' + v + 'm' },
+          grid: { color: '#e8edf3' }
+        },
+        x: { grid: { display: false }, ticks: { font: { size: 11 } } }
+      }
+    }
+  });
+
+  // ── GROSS LENDING CHART ──
+  const lendingData = [234, 172, 164, 118, 107, 124, 125, 148, null];
+  new Chart(document.getElementById('lendingChart'), {
+    type: 'bar',
+    data: {
+      labels: societies,
+      datasets: [{
+        label: 'Gross Lending (£m)',
+        data: lendingData,
+        backgroundColor: barColors,
+        borderRadius: 4,
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          callbacks: {
+            label: ctx => ctx.raw !== null ? '£' + ctx.raw + 'm' : 'n/d'
+          }
+        }
+      },
+      scales: {
+        y: {
+          beginAtZero: true,
+          ticks: { callback: v => '£' + v + 'm' },
+          grid: { color: '#e8edf3' }
+        },
+        x: { grid: { display: false }, ticks: { font: { size: 11 } } }
+      }
+    }
+  });
+
+  // ── PBT CHART ──
+  const pbtData = [3.62, 3.39, 0.52, 6.22, 1.19, 1.04, -0.68, 1.50, 2.80];
+  const pbtColors = pbtData.map((v, i) => {
+    if (isTimpton[i]) return orange;
+    if (v < 0) return '#c0392b';
+    return navy;
+  });
+  new Chart(document.getElementById('pbtChart'), {
+    type: 'bar',
+    data: {
+      labels: societies,
+      datasets: [{
+        label: 'PBT (£m)',
+        data: pbtData,
+        backgroundColor: pbtColors,
+        borderRadius: 4,
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          callbacks: {
+            label: ctx => {
+              const v = ctx.raw;
+              const i = ctx.dataIndex;
+              let note = '';
+              if (i === 2) note = ' (stat; underlying £2.05m)';
+              if (i === 4) note = ' (stat; underlying £1.7m)';
+              if (i === 5) note = ' (stat; underlying £1.42m)';
+              if (i === 7) note = ' (underlying; stat. loss)';
+              return '£' + v.toFixed(2) + 'm' + note;
+            }
+          }
+        }
+      },
+      scales: {
+        y: {
+          ticks: { callback: v => '£' + v.toFixed(1) + 'm' },
+          grid: { color: '#e8edf3' }
+        },
+        x: { grid: { display: false }, ticks: { font: { size: 11 } } }
+      }
+    }
+  });
+</script>
+
+</body>
+</html>
